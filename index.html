@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance Journal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">All-in-one tracking</p>
+          <h1>Performance & Wellness Journal</h1>
+          <p>
+            Capture training, nutrition, recovery, and wellbeing in one timeline.
+            Bring in data from WHOOP, MyFitnessPal, and your Training app.
+          </p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Daily Entry</h2>
+        <div class="importer">
+          <div class="importer-header">
+            <h3>Auto-import from screenshots</h3>
+            <p>
+              Upload screenshots from WHOOP and MyFitnessPal. The journal will
+              extract key numbers and pre-fill your entry.
+            </p>
+          </div>
+          <div class="importer-controls">
+            <label class="upload-field">
+              WHOOP screenshot
+              <input type="file" id="whoopImage" accept="image/*" />
+            </label>
+            <label class="upload-field">
+              MyFitnessPal screenshot
+              <input type="file" id="mfpImage" accept="image/*" />
+            </label>
+            <button id="autoPopulate" type="button">Auto Populate</button>
+          </div>
+          <p id="importStatus" class="hint">
+            Tip: clear, high-contrast screenshots improve accuracy.
+          </p>
+        </div>
+
+        <form id="entry-form" class="entry-grid">
+          <label>
+            Date
+            <input type="date" id="date" required />
+          </label>
+          <label>
+            Day Type
+            <select id="dayType" required>
+              <option value="Training">Training</option>
+              <option value="Rest">Rest</option>
+            </select>
+          </label>
+          <label>
+            Training Session Summary
+            <textarea
+              id="sessionSummary"
+              placeholder="What session did you complete today?"
+            ></textarea>
+          </label>
+          <label>
+            Energy / Performance Notes
+            <textarea
+              id="sessionFeel"
+              placeholder="How did you feel during training?"
+            ></textarea>
+          </label>
+          <label>
+            Post Session Notes
+            <textarea
+              id="postSession"
+              placeholder="How did you feel afterward?"
+            ></textarea>
+          </label>
+          <label>
+            Calories
+            <input type="number" id="calories" min="0" placeholder="e.g. 2800" />
+          </label>
+          <label>
+            Nutrition Notes
+            <textarea
+              id="nutrition"
+              placeholder="Macros, hydration, meals, etc."
+            ></textarea>
+          </label>
+          <label>
+            Sleep Hours
+            <input type="number" id="sleepHours" min="0" max="24" step="0.1" />
+          </label>
+          <label>
+            Recovery Score (WHOOP)
+            <input type="number" id="recoveryScore" min="0" max="100" />
+          </label>
+          <label>
+            Wellness Check-in
+            <textarea
+              id="wellness"
+              placeholder="Stress, soreness, mood, motivation"
+            ></textarea>
+          </label>
+          <label>
+            Imported App Data Notes
+            <textarea
+              id="integrations"
+              placeholder="Paste quick data summary from WHOOP / MFP / Training"
+            ></textarea>
+          </label>
+          <button type="submit">Save Entry</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Timeline</h2>
+          <button id="clearAll" class="ghost" type="button">Clear All</button>
+        </div>
+        <p class="hint">Entries are saved locally in your browser.</p>
+        <div id="entries" class="entries"></div>
+      </section>
+    </main>
+
+    <template id="entry-template">
+      <article class="entry-card">
+        <div class="entry-header">
+          <h3 class="entry-date"></h3>
+          <span class="tag"></span>
+        </div>
+        <ul class="entry-list"></ul>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
